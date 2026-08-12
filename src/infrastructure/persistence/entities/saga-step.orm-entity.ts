@@ -8,6 +8,7 @@ import {
 } from 'typeorm';
 
 export type SagaStepType =
+  | 'payment-intent'
   | 'compensable-payment'
   | 'pivot-booking'
   | 'retryable-notification'

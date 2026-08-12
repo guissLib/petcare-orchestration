@@ -1,6 +1,14 @@
 import { randomUUID } from 'node:crypto';
 
 export type SagaMessageName =
+  | 'booking.requested'
+  | 'payment.tokenized'
+  | 'payment.intent.create'
+  | 'payment.intent.created'
+  | 'payment.intent.failed'
+  | 'payment.capture-token'
+  | 'payment.capture.failed'
+  | 'payment.confirm-at-location'
   | 'payment.confirmed'
   | 'booking.confirm'
   | 'booking.confirmed'
@@ -28,6 +36,9 @@ export interface SagaMessage {
   currency?: string;
   reason?: string;
   attempt?: number;
+  paymentMethod?: 'online' | 'at-location';
+  mockPaymentToken?: string;
+  retryable?: boolean;
   [key: string]: unknown;
 }
 
@@ -41,6 +52,17 @@ export interface PaymentConfirmedMessage extends SagaMessage {
   providerId: string;
   amount: number;
   currency: string;
+}
+
+export interface BookingRequestedMessage extends SagaMessage {
+  eventName: 'booking.requested';
+  bookingId: string;
+  paymentId: string;
+  userId: string;
+  providerId: string;
+  amount: number;
+  currency: string;
+  paymentMethod: 'online' | 'at-location';
 }
 
 export function createSagaMessage(

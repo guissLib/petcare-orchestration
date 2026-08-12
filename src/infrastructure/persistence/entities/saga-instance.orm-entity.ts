@@ -8,6 +8,9 @@ import {
 } from 'typeorm';
 
 export type SagaStatus =
+  | 'payment-intent-pending'
+  | 'payment-token-pending'
+  | 'payment-capture-pending'
   | 'booking-confirmation-pending'
   | 'notification-pending'
   | 'compensating'
@@ -41,6 +44,22 @@ export class SagaInstanceOrmEntity {
 
   @Column({ type: 'char', length: 3 })
   currency!: string;
+
+  @Column({
+    name: 'payment_method',
+    type: 'varchar',
+    length: 16,
+    nullable: true,
+  })
+  paymentMethod!: 'online' | 'at-location' | null;
+
+  @Column({
+    name: 'mock_payment_token',
+    type: 'varchar',
+    length: 255,
+    nullable: true,
+  })
+  mockPaymentToken!: string | null;
 
   @Column({ type: 'varchar', length: 64 })
   status!: SagaStatus;

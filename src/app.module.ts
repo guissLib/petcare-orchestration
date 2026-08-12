@@ -11,7 +11,9 @@ import { SagaStateStoreService } from './infrastructure/persistence/saga-state.s
 import { SagaInstanceOrmEntity } from './infrastructure/persistence/entities/saga-instance.orm-entity';
 import { SagaStepOrmEntity } from './infrastructure/persistence/entities/saga-step.orm-entity';
 import { SagaOutboxMessageOrmEntity } from './infrastructure/persistence/entities/saga-outbox-message.orm-entity';
+import { SagaDeferredMessageOrmEntity } from './infrastructure/persistence/entities/saga-deferred-message.orm-entity';
 import { createTypeOrmOptions } from './infrastructure/persistence/typeorm.config';
+import { DeferredSagaMessageReplayService } from './infrastructure/persistence/deferred-saga-message-replay.service';
 
 @Module({
   imports: [
@@ -20,6 +22,7 @@ import { createTypeOrmOptions } from './infrastructure/persistence/typeorm.confi
       SagaInstanceOrmEntity,
       SagaStepOrmEntity,
       SagaOutboxMessageOrmEntity,
+      SagaDeferredMessageOrmEntity,
     ]),
   ],
   controllers: [AppController],
@@ -31,6 +34,7 @@ import { createTypeOrmOptions } from './infrastructure/persistence/typeorm.confi
       useExisting: RabbitMqMessageBus,
     },
     SagaStateStoreService,
+    DeferredSagaMessageReplayService,
     {
       provide: SAGA_STATE_STORE,
       useExisting: SagaStateStoreService,
